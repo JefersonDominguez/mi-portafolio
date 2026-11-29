@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Typewriter from 'typewriter-effect';
 import { FiGithub, FiLinkedin } from 'react-icons/fi';
+import DownloadCvButton from '@/components/DownloadCvButton';
 
 const roles = [
   'Desarrollador Full-Stack',
@@ -57,7 +58,7 @@ export default function Hero() {
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#a1a1aa] md:text-lg">
             Desarrollador creativo enfocado en construir experiencias digitales excepcionales con soluciones innovadoras.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link
               href="#proyectos"
               className={`inline-flex min-h-11 items-center justify-center rounded-lg bg-[#8b5cf6] px-7 py-3 text-sm font-medium text-white transition-colors hover:bg-[#7c3aed] md:text-base ${focusRing}`}
@@ -70,6 +71,7 @@ export default function Hero() {
             >
               Contacto
             </Link>
+            <DownloadCvButton />
           </div>
           <div className="mt-8 flex items-center gap-3">
             <a

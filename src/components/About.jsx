@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import SectionHeading from '@/components/SectionHeading';
 import Reveal from '@/components/Reveal';
+import DownloadCvButton from '@/components/DownloadCvButton';
 
 const strengths = [
   'Interfaces claras, con jerarquía y detalle visual.',
@@ -46,13 +47,14 @@ export default function About() {
               </li>
             ))}
           </ul>
-          <div className="mt-8">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link
               href="#contacto"
               className={`inline-flex min-h-11 items-center justify-center rounded-lg border border-white/15 px-7 py-3 text-sm font-medium text-[#f4f4f5] transition-colors hover:border-white/30 hover:bg-white/5 md:text-base ${focusRing}`}
             >
               Contáctame
             </Link>
+            <DownloadCvButton />
           </div>
         </Reveal>
       </div>
