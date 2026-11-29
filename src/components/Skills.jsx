@@ -10,7 +10,7 @@ import {
   FaCode,
   FaDatabase,
 } from 'react-icons/fa';
-import { SiTailwindcss, SiPrisma, SiCpanel, SiCloudflare, SiSupabase, SiVercel, SiGithub } from 'react-icons/si';
+import { SiTailwindcss, SiPrisma, SiPostgresql, SiCpanel, SiCloudflare, SiSupabase, SiVercel, SiGithub } from 'react-icons/si';
 import { VscTerminalPowershell } from 'react-icons/vsc';
 import SectionHeading from '@/components/SectionHeading';
 import Reveal from '@/components/Reveal';
@@ -41,6 +41,7 @@ const groups = [
     items: [
       { name: 'Prisma', icon: SiPrisma, hover: 'group-hover:text-[#5a67d8]' },
       { name: 'MySQL', icon: FaDatabase, hover: 'group-hover:text-[#00758f]' },
+      { name: 'PostgreSQL', icon: SiPostgresql, hover: 'group-hover:text-[#336791]' },
     ],
   },
   {
