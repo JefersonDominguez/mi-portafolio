@@ -10,7 +10,8 @@ import {
   FaCode,
   FaDatabase,
 } from 'react-icons/fa';
-import { SiTailwindcss, SiPrisma } from 'react-icons/si';
+import { SiTailwindcss, SiPrisma, SiCpanel, SiCloudflare, SiSupabase, SiVercel, SiGithub } from 'react-icons/si';
+import { VscTerminalPowershell } from 'react-icons/vsc';
 import SectionHeading from '@/components/SectionHeading';
 import Reveal from '@/components/Reveal';
 
@@ -42,6 +43,17 @@ const groups = [
       { name: 'MySQL', icon: FaDatabase, hover: 'group-hover:text-[#00758f]' },
     ],
   },
+  {
+    label: 'Infraestructura',
+    items: [
+      { name: 'cPanel', icon: SiCpanel, hover: 'group-hover:text-[#ff6c2c]' },
+      { name: 'Cloudflare', icon: SiCloudflare, hover: 'group-hover:text-[#f38020]' },
+      { name: 'Supabase', icon: SiSupabase, hover: 'group-hover:text-[#3ecf8e]' },
+      { name: 'Vercel', icon: SiVercel, hover: 'group-hover:text-white' },
+      { name: 'GitHub', icon: SiGithub, hover: 'group-hover:text-white' },
+      { name: 'PowerShell', icon: VscTerminalPowershell, hover: 'group-hover:text-[#5391fe]' },
+    ],
+  },
 ];
 
 export default function Skills() {
@@ -52,7 +64,7 @@ export default function Skills() {
           <SectionHeading
             eyebrow="03 — Stack"
             title="Habilidades"
-            description="Herramientas con las que diseño interfaces y armo la lógica detrás de cada producto."
+            description="Herramientas con las que diseño interfaces, armo la lógica y publico cada producto."
           />
         </Reveal>
 
