@@ -18,11 +18,13 @@ const focusRing =
 
 export default function Hero() {
   const [reduceMotion, setReduceMotion] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
     const update = () => setReduceMotion(media.matches);
     update();
+    setReady(true);
     media.addEventListener('change', update);
     return () => media.removeEventListener('change', update);
   }, []);
@@ -30,18 +32,20 @@ export default function Hero() {
   return (
     <section
       id="inicio"
-      className="hero-drift scroll-mt-24 flex min-h-screen w-full items-center bg-[#07070b] bg-[length:200%_200%] bg-gradient-to-br from-[#07070b] via-[#100818] to-[#1a1030] px-6 pt-28 pb-20 text-white md:px-10"
+      className="hero-drift scroll-mt-24 scroll-mb-28 flex min-h-screen w-full items-center bg-[#07070b] bg-[length:200%_200%] bg-gradient-to-br from-[#07070b] via-[#100818] to-[#1a1030] px-5 pt-16 pb-28 text-white md:scroll-mb-0 md:px-10 md:pt-28 md:pb-20"
     >
       <div className="mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="hero-enter max-w-2xl">
           <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#c4b5fd]">
             Disponible para proyectos
           </p>
-          <h1 className="mt-5 text-4xl font-semibold leading-[1.1] tracking-tight text-[#f4f4f5] md:text-5xl lg:text-6xl">
-            Hola, soy Jeferson
+          <h1 className="mt-5 text-4xl font-semibold leading-[1.1] tracking-tight md:text-5xl lg:text-6xl">
+            <span className="bg-gradient-to-r from-white via-slate-200 to-violet-400 bg-clip-text text-transparent md:bg-none md:bg-clip-border md:text-[#f4f4f5]">
+              Hola, soy Jeferson
+            </span>
           </h1>
           <div className="mt-3 min-h-[2.5em] text-3xl font-semibold leading-tight text-[#c4b5fd] md:text-4xl lg:text-5xl">
-            {reduceMotion ? (
+            {!ready || reduceMotion ? (
               <span>{roles[0]}</span>
             ) : (
               <Typewriter
@@ -58,16 +62,16 @@ export default function Hero() {
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[#a1a1aa] md:text-lg">
             Desarrollador creativo enfocado en construir experiencias digitales excepcionales con soluciones innovadoras.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <div className="mt-8 flex flex-col gap-3 md:flex-row md:flex-wrap">
             <Link
               href="#proyectos"
-              className={`inline-flex min-h-11 items-center justify-center rounded-lg bg-[#8b5cf6] px-7 py-3 text-sm font-medium text-white transition-colors hover:bg-[#7c3aed] md:text-base ${focusRing}`}
+              className={`inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-[#8b5cf6] px-7 py-3 text-sm font-medium text-white shadow-lg shadow-violet-500/10 transition-all duration-200 hover:bg-[#7c3aed] active:scale-95 md:min-h-11 md:w-auto md:text-base ${focusRing}`}
             >
               Ver proyectos
             </Link>
             <Link
               href="#contacto"
-              className={`inline-flex min-h-11 items-center justify-center rounded-lg border border-white/15 px-7 py-3 text-sm font-medium text-[#f4f4f5] transition-colors hover:border-white/30 hover:bg-white/5 md:text-base ${focusRing}`}
+              className={`inline-flex min-h-12 w-full items-center justify-center rounded-lg border border-white/15 px-7 py-3 text-sm font-medium text-[#f4f4f5] transition-all duration-200 hover:border-white/30 hover:bg-white/5 active:scale-95 md:min-h-11 md:w-auto md:text-base ${focusRing}`}
             >
               Contacto
             </Link>

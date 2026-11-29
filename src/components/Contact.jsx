@@ -68,7 +68,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contacto" className="scroll-mt-24 w-full bg-[#07070b] px-6 py-24 text-white md:px-10 md:py-32">
+    <section id="contacto" className="scroll-mt-24 scroll-mb-28 w-full bg-[#07070b] px-5 py-16 text-white md:scroll-mb-0 md:px-10 md:py-32">
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <SectionHeading
@@ -177,7 +177,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className={`inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-[#8b5cf6] px-8 py-3 text-sm font-medium text-white transition-colors hover:bg-[#7c3aed] disabled:opacity-50 sm:w-auto ${focusRing}`}
+                  className={`inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-[#8b5cf6] px-8 py-3 text-sm font-medium text-white shadow-lg shadow-violet-500/10 transition-all duration-200 hover:bg-[#7c3aed] active:scale-95 disabled:opacity-50 md:min-h-11 md:w-auto ${focusRing}`}
                 >
                   {loading ? 'Enviando...' : 'Enviar'}
                 </button>

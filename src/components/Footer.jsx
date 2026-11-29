@@ -35,7 +35,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="border-t border-white/10 bg-[#07070b] px-6 py-14 text-white">
+    <footer className="border-t border-white/10 bg-[#07070b] px-5 py-14 text-white md:px-6">
       <div className="mx-auto flex max-w-6xl flex-col items-center text-center">
         <a href="#inicio" className="inline-flex items-center gap-1.5 text-lg font-semibold tracking-tight">
           Jeferson

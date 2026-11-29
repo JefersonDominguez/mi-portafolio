@@ -6,7 +6,7 @@ export default function SectionHeading({ eyebrow, title, description }) {
           {eyebrow}
         </p>
       ) : null}
-      <h2 className="text-4xl font-semibold tracking-tight text-[#f4f4f5]">
+      <h2 className="bg-gradient-to-r from-white via-slate-200 to-violet-400 bg-clip-text text-4xl font-semibold tracking-tight text-transparent md:bg-none md:bg-clip-border md:text-[#f4f4f5]">
         {title}
       </h2>
       <div className="mt-4 h-1 w-10 rounded-full bg-[#8b5cf6]" />

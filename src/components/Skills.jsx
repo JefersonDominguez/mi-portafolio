@@ -46,7 +46,7 @@ const groups = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="scroll-mt-24 w-full bg-[#07070b] px-6 py-24 text-white md:px-10 md:py-32">
+    <section id="skills" className="scroll-mt-24 scroll-mb-28 w-full bg-[#07070b] px-5 py-16 text-white md:scroll-mb-0 md:px-10 md:py-32">
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <SectionHeading
@@ -56,7 +56,7 @@ export default function Skills() {
           />
         </Reveal>
 
-        <div className="mt-12 space-y-10">
+        <div className="mt-10 space-y-8 md:mt-12 md:space-y-10">
           {groups.map((group) => (
             <div key={group.label}>
               <p className="mb-4 font-mono text-xs uppercase tracking-[0.18em] text-[#a1a1aa]">
@@ -67,7 +67,7 @@ export default function Skills() {
                   const Icon = skill.icon;
                   return (
                     <Reveal key={skill.name} delay={index * 40} className="h-full">
-                      <div className="group flex h-full flex-col items-center justify-center rounded-xl border border-white/10 bg-[#111118] px-4 py-5 transition-colors duration-300 hover:border-white/20 hover:bg-[#16161d]">
+                      <div className="group flex h-full flex-col items-center justify-center rounded-xl border border-white/10 bg-[#111118] px-3 py-4 transition-colors duration-300 hover:border-white/20 hover:bg-[#16161d] md:px-4 md:py-5">
                         <Icon className={`mb-3 text-3xl text-[#8b5cf6] transition-colors duration-300 ${skill.hover}`} />
                         <span className="text-center text-sm font-medium text-white">{skill.name}</span>
                       </div>

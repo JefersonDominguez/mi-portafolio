@@ -60,6 +60,21 @@ body {
   animation: fade-up 600ms ease-out both;
 }
 
+@keyframes dock-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.mobile-dock {
+  animation: dock-in 300ms ease-out both;
+}
+
 .reveal-item {
   opacity: 0;
   transform: translateY(12px);
@@ -75,7 +90,8 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .hero-drift,
-  .hero-enter {
+  .hero-enter,
+  .mobile-dock {
     animation: none;
   }
 

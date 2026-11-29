@@ -15,10 +15,10 @@ const focusRing =
 
 export default function About() {
   return (
-    <section id="sobre-mi" className="scroll-mt-24 w-full bg-[#07070b] px-6 py-24 text-white md:px-10 md:py-32">
+    <section id="sobre-mi" className="scroll-mt-24 scroll-mb-28 w-full bg-[#07070b] px-5 py-16 text-white md:scroll-mb-0 md:px-10 md:py-32">
       <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-2 lg:gap-20">
         <Reveal>
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-[380px] overflow-hidden rounded-2xl border border-white/10 bg-[#111118]">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-[280px] overflow-hidden rounded-2xl border border-white/10 bg-[#111118] md:max-w-[380px]">
             <Image
               src="/img_portafolio.jpeg"
               alt="Jeferson Dominguez"
@@ -47,10 +47,10 @@ export default function About() {
               </li>
             ))}
           </ul>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <div className="mt-8 flex flex-col gap-3 md:flex-row md:flex-wrap">
             <Link
               href="#contacto"
-              className={`inline-flex min-h-11 items-center justify-center rounded-lg border border-white/15 px-7 py-3 text-sm font-medium text-[#f4f4f5] transition-colors hover:border-white/30 hover:bg-white/5 md:text-base ${focusRing}`}
+              className={`inline-flex min-h-12 w-full items-center justify-center rounded-lg border border-white/15 px-7 py-3 text-sm font-medium text-[#f4f4f5] transition-all duration-200 hover:border-white/30 hover:bg-white/5 active:scale-95 md:min-h-11 md:w-auto md:text-base ${focusRing}`}
             >
               Contáctame
             </Link>

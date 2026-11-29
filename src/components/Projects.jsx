@@ -74,12 +74,12 @@ const focusRing =
 
 function ProjectLinks({ project }) {
   return (
-    <div className="flex flex-wrap items-center gap-3 pt-2">
+    <div className="grid grid-cols-2 gap-3 pt-2 md:flex md:flex-wrap md:items-center">
       <a
         href={project.githubUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className={`inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/10 px-4 text-sm text-[#c4b5fd] transition-colors hover:border-white/25 hover:text-white ${focusRing}`}
+        className={`inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/10 px-4 text-sm text-[#c4b5fd] transition-all duration-200 hover:border-white/25 hover:text-white active:scale-95 ${focusRing}`}
       >
         <FiGithub className="h-4 w-4" />
         Código
@@ -88,7 +88,7 @@ function ProjectLinks({ project }) {
         href={project.demoUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className={`inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/10 px-4 text-sm text-[#c4b5fd] transition-colors hover:border-white/25 hover:text-white ${focusRing}`}
+        className={`inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/10 px-4 text-sm text-[#c4b5fd] transition-all duration-200 hover:border-white/25 hover:text-white active:scale-95 ${focusRing}`}
       >
         <FiExternalLink className="h-4 w-4" />
         Demo
@@ -100,11 +100,11 @@ function ProjectLinks({ project }) {
 function ProjectCard({ project, featured = false }) {
   return (
     <article
-      className={`group h-full overflow-hidden rounded-2xl border border-white/10 bg-[#111118] transition-colors duration-300 hover:border-white/20 ${
+      className={`group h-full overflow-hidden rounded-2xl border border-violet-500/20 bg-[#111118] shadow-lg shadow-black/40 transition-colors duration-300 hover:border-violet-500/40 md:border-white/10 md:shadow-none md:hover:border-white/20 ${
         featured ? 'grid lg:grid-cols-2' : 'flex flex-col'
       }`}
     >
-      <div className={`relative overflow-hidden bg-black/40 ${featured ? 'min-h-64 lg:min-h-[28rem]' : 'h-52'}`}>
+      <div className={`relative overflow-hidden bg-black/40 ${featured ? 'h-44 md:h-auto md:min-h-64 lg:min-h-[28rem]' : 'h-44 md:h-52'}`}>
         <Image
           src={project.image}
           alt={project.title}
@@ -113,7 +113,7 @@ function ProjectCard({ project, featured = false }) {
           className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
       </div>
-      <div className="flex flex-col gap-4 p-6 md:p-8">
+      <div className="flex flex-col gap-4 p-5 md:p-8">
         <div className="flex flex-wrap gap-2">
           {project.tags.map((tag) => (
             <span
@@ -138,7 +138,7 @@ export default function Projects() {
   const [featured, ...rest] = projectsList;
 
   return (
-    <section id="proyectos" className="scroll-mt-24 w-full bg-[#07070b] px-6 py-24 text-white md:px-10 md:py-32">
+    <section id="proyectos" className="scroll-mt-24 scroll-mb-28 w-full bg-[#07070b] px-5 py-16 text-white md:scroll-mb-0 md:px-10 md:py-32">
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <SectionHeading
@@ -148,11 +148,11 @@ export default function Projects() {
           />
         </Reveal>
 
-        <div className="mt-12 space-y-8">
+        <div className="mt-10 space-y-5 md:mt-12 md:space-y-8">
           <Reveal>
             <ProjectCard project={featured} featured />
           </Reveal>
-          <div className="grid gap-8 md:grid-cols-2">
+          <div className="grid gap-5 md:grid-cols-2 md:gap-8">
             {rest.map((project, index) => (
               <Reveal key={project.id} delay={index * 40} className="h-full">
                 <ProjectCard project={project} />

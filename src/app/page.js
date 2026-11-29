@@ -8,7 +8,7 @@ import Footer from '@/components/Footer';
 
 export default function Home() {
   return (
-    <main>
+    <main className="pb-24 md:pb-0">
       <Navbar />
       <Hero />
       <About />
