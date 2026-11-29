@@ -73,26 +73,40 @@ const focusRing =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c4b5fd] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111118]';
 
 function ProjectLinks({ project }) {
+  const links = [
+    project.githubUrl
+      ? { href: project.githubUrl, label: 'Código', icon: FiGithub }
+      : null,
+    project.demoUrl
+      ? { href: project.demoUrl, label: 'Demo', icon: FiExternalLink }
+      : null,
+  ].filter(Boolean);
+
+  if (links.length === 0) return null;
+
   return (
-    <div className="grid grid-cols-2 gap-3 pt-2 md:flex md:flex-wrap md:items-center">
-      <a
-        href={project.githubUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/10 px-4 text-sm text-[#c4b5fd] transition-all duration-200 hover:border-white/25 hover:text-white active:scale-95 ${focusRing}`}
-      >
-        <FiGithub className="h-4 w-4" />
-        Código
-      </a>
-      <a
-        href={project.demoUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/10 px-4 text-sm text-[#c4b5fd] transition-all duration-200 hover:border-white/25 hover:text-white active:scale-95 ${focusRing}`}
-      >
-        <FiExternalLink className="h-4 w-4" />
-        Demo
-      </a>
+    <div
+      className={
+        links.length > 1
+          ? 'grid grid-cols-2 gap-3 pt-2 md:flex md:flex-wrap md:items-center'
+          : 'pt-2'
+      }
+    >
+      {links.map((link) => {
+        const Icon = link.icon;
+        return (
+          <a
+            key={link.label}
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/10 px-4 text-sm text-[#c4b5fd] transition-all duration-200 hover:border-white/25 hover:text-white active:scale-95 ${links.length === 1 ? 'md:w-auto' : ''} ${focusRing}`}
+          >
+            <Icon className="h-4 w-4" />
+            {link.label}
+          </a>
+        );
+      })}
     </div>
   );
 }
@@ -134,8 +148,21 @@ function ProjectCard({ project, featured = false }) {
   );
 }
 
-export default function Projects() {
-  const [featured, ...rest] = projectsList;
+function mapDynamicProject(project) {
+  return {
+    id: project.id,
+    title: project.title,
+    description: project.description,
+    tags: Array.isArray(project.technologies) ? project.technologies : [],
+    image: project.image_url,
+    githubUrl: project.code_url || '',
+    demoUrl: project.demo_url || '',
+  };
+}
+
+export default function Projects({ dynamicProjects = [] }) {
+  const projects = [...dynamicProjects.map(mapDynamicProject), ...projectsList];
+  const [featured, ...rest] = projects;
 
   return (
     <section id="proyectos" className="scroll-mt-24 scroll-mb-28 w-full bg-[#07070b] px-5 py-16 text-white md:scroll-mb-0 md:px-10 md:py-32">

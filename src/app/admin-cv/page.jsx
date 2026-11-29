@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
+import ProjectAdmin from '@/components/admin/ProjectAdmin';
 
 const SESSION_KEY = 'cv-admin-session';
 
@@ -30,6 +31,7 @@ export default function AdminCvPage() {
   const [history, setHistory] = useState([]);
   const [loadingHistory, setLoadingHistory] = useState(false);
   const [deletingId, setDeletingId] = useState(null);
+  const [section, setSection] = useState('cv');
 
   const loadHistory = useCallback(async () => {
     if (!supabase) return;
@@ -220,6 +222,33 @@ export default function AdminCvPage() {
           </button>
         </div>
 
+        <div className="mt-8 flex gap-2">
+          {[
+            { id: 'cv', label: 'CV' },
+            { id: 'projects', label: 'Proyectos' },
+          ].map((tab) => {
+            const active = section === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setSection(tab.id)}
+                className={`inline-flex min-h-11 items-center rounded-lg px-4 text-sm font-medium transition-colors ${focusRing} ${
+                  active
+                    ? 'bg-[#8b5cf6] text-white'
+                    : 'border border-white/15 text-[#a1a1aa] hover:border-white/30 hover:text-white'
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {section === 'projects' ? <ProjectAdmin /> : null}
+
+        {section === 'cv' ? (
+        <>
         <form onSubmit={handleUpload} className="mt-10 rounded-2xl border border-white/10 bg-[#111118] p-6 md:p-8">
           <label htmlFor="cv-file" className="block text-sm font-medium text-[#e4e4e7]">
             Archivo PDF
@@ -299,6 +328,8 @@ export default function AdminCvPage() {
             })}
           </ul>
         </section>
+        </>
+        ) : null}
       </div>
     </main>
   );
