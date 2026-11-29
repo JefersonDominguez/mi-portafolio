@@ -1,29 +1,28 @@
-import React from 'react';
 import { FaFacebookF, FaGithub, FaLinkedinIn, FaWhatsapp } from 'react-icons/fa';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   const socialLinks = [
-    { 
-      icon: FaWhatsapp, 
-      href: 'https://wa.me/51944755979', 
-      label: 'WhatsApp' 
+    {
+      icon: FaWhatsapp,
+      href: 'https://wa.me/51944755979',
+      label: 'WhatsApp',
     },
-    { 
-      icon: FaFacebookF, 
-      href: 'https://www.facebook.com/share/1FutbroHSP/', 
-      label: 'Facebook' 
+    {
+      icon: FaFacebookF,
+      href: 'https://www.facebook.com/share/1FutbroHSP/',
+      label: 'Facebook',
     },
-    { 
-      icon: FaGithub, 
-      href: 'https://github.com/JefersonDominguez', 
-      label: 'GitHub' 
+    {
+      icon: FaGithub,
+      href: 'https://github.com/JefersonDominguez',
+      label: 'GitHub',
     },
-    { 
-      icon: FaLinkedinIn, 
-      href: 'https://www.linkedin.com/in/jeferson-dominguez-flores-303151287', 
-      label: 'LinkedIn' 
+    {
+      icon: FaLinkedinIn,
+      href: 'https://www.linkedin.com/in/jeferson-dominguez-flores-303151287',
+      label: 'LinkedIn',
     },
   ];
 
@@ -36,49 +35,46 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-[#0e0e11] text-white py-12 px-4 border-t border-zinc-900 mt-16">
-      <div className="max-w-4xl mx-auto flex flex-col items-center text-center">
-        <a href="#inicio" className="text-2xl font-bold tracking-wide mb-6 group inline-block">
-          <span className="border-b-2 border-[#a855f7] pb-1">Portafolio</span>
-          <span className="text-[#a855f7]">.</span>
+    <footer className="border-t border-white/10 bg-[#07070b] px-6 py-14 text-white">
+      <div className="mx-auto flex max-w-6xl flex-col items-center text-center">
+        <a href="#inicio" className="inline-flex items-center gap-1.5 text-lg font-semibold tracking-tight">
+          Jeferson
+          <span className="mt-1 h-2 w-2 rounded-full bg-[#8b5cf6]" />
         </a>
-        <p className="text-zinc-300 font-medium text-sm mb-4">
-          Encuentrame tambien en:
-        </p>
-        <div className="flex space-x-3 mb-8">
-          {socialLinks.map((social, index) => {
+        <p className="mt-6 text-sm text-[#a1a1aa]">Encuéntrame también en</p>
+        <div className="mt-4 flex gap-3">
+          {socialLinks.map((social) => {
             const Icon = social.icon;
             return (
               <a
-                key={index}
+                key={social.label}
                 href={social.href}
                 aria-label={social.label}
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="w-10 h-10 rounded-full bg-[#18181b] flex items-center justify-center text-[#a855f7] hover:bg-[#a855f7] hover:text-white transition-all duration-300 border border-zinc-800/60"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-[#c4b5fd] transition-colors duration-300 hover:border-[#8b5cf6] hover:bg-[#8b5cf6] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c4b5fd] focus-visible:ring-offset-2 focus-visible:ring-offset-[#07070b]"
               >
                 <Icon className="text-base" />
               </a>
             );
           })}
         </div>
-        <nav className="flex flex-wrap justify-center gap-6 mb-8 text-sm text-zinc-300">
-          {navLinks.map((link, index) => (
+        <nav className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-[#a1a1aa]">
+          {navLinks.map((link) => (
             <a
-              key={index}
+              key={link.href}
               href={link.href}
-              className="hover:text-[#a855f7] transition-colors duration-200"
+              className="rounded-sm transition-colors duration-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c4b5fd] focus-visible:ring-offset-2 focus-visible:ring-offset-[#07070b]"
             >
               {link.name}
             </a>
           ))}
         </nav>
-        <div className="w-full max-w-xl border-t border-zinc-800/70 mb-6"></div>
-        <p className="text-xs text-zinc-400">
+        <div className="mt-8 w-full max-w-xl border-t border-white/10" />
+        <p className="mt-6 text-xs text-[#71717a]">
           © {currentYear} Portfolio. Todos los derechos reservados. Diseñado por{' '}
-          <span className="text-[#a855f7] font-medium">Jeferson Dominguez Flores</span>
+          <span className="font-medium text-[#c4b5fd]">Jeferson Dominguez Flores</span>
         </p>
-
       </div>
     </footer>
   );

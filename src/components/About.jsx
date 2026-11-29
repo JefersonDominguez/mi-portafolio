@@ -1,33 +1,36 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import SectionHeading from '@/components/SectionHeading';
+import Reveal from '@/components/Reveal';
+
+const strengths = [
+  'Interfaces claras, con jerarquía y detalle visual.',
+  'Desarrollo full-stack, de la interfaz a la lógica del servidor.',
+  'Productos pensados para resolver un problema concreto.',
+];
+
+const focusRing =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c4b5fd] focus-visible:ring-offset-2 focus-visible:ring-offset-[#07070b]';
 
 export default function About() {
-  const skills = ['HTML5', 'CSS3', 'JavaScript', 'React', 'Node.js', 'UI/UX'];
-
   return (
-    <section id="sobre-mi" className="w-full bg-[#08080a] text-white py-20 px-6 md:px-16 lg:px-28">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 items-center">
-        <div className="flex justify-center md:justify-end">
-          <div className="relative w-full max-w-[420px] aspect-[4/5] rounded-2xl overflow-hidden bg-[#0c0c10] border border-[#a855f7]/40 p-3 shadow-[0_0_25px_rgba(168,85,247,0.15)] hover:shadow-[0_0_35px_rgba(168,85,247,0.25)] transition-all duration-300">
-            <div className="relative w-full h-full rounded-xl overflow-hidden">
-              <Image 
-                src="/img_portafolio.jpeg" 
-                alt="Jeferson Dominguez" 
-                fill 
-                className="object-cover"
-                priority
-              />
-            </div>
+    <section id="sobre-mi" className="scroll-mt-24 w-full bg-[#07070b] px-6 py-24 text-white md:px-10 md:py-32">
+      <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-2 lg:gap-20">
+        <Reveal>
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-[380px] overflow-hidden rounded-2xl border border-white/10 bg-[#111118]">
+            <Image
+              src="/img_portafolio.jpeg"
+              alt="Jeferson Dominguez"
+              fill
+              sizes="(min-width: 768px) 380px, 90vw"
+              className="object-cover"
+            />
           </div>
-        </div>
-        <div className="space-y-6">
-          <div>
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white mb-2">
-              Sobre Mí
-            </h2>
-            <div className="w-12 h-1 bg-[#a855f7] rounded-full"></div>
-          </div>
-          <div className="space-y-4 text-gray-300 text-base md:text-lg leading-relaxed font-normal">
+        </Reveal>
+
+        <Reveal delay={80}>
+          <SectionHeading eyebrow="01 — Perfil" title="Sobre mí" />
+          <div className="mt-6 space-y-4 text-base leading-relaxed text-[#a1a1aa] md:text-lg">
             <p>
               Soy un desarrollador web apasionado por crear experiencias digitales atractivas y funcionales. Mi enfoque combina diseño estético con código limpio y eficiente.
             </p>
@@ -35,27 +38,23 @@ export default function About() {
               Con experiencia en la creación de aplicaciones web modernas, me especializo en transformar ideas en soluciones digitales que resuelven problemas reales.
             </p>
           </div>
-          <div className="flex flex-wrap gap-2.5 pt-2">
-            {skills.map((skill, index) => (
-              <span 
-                key={index} 
-                className="px-4 py-1.5 rounded-full border border-[#a855f7]/60 text-[#c084fc] text-sm font-medium bg-[#12081f]/40 hover:bg-[#a855f7]/10 transition-colors"
-              >
-                {skill}
-              </span>
+          <ul className="mt-6 space-y-3 text-sm text-[#d4d4d8] md:text-base">
+            {strengths.map((item) => (
+              <li key={item} className="flex gap-3">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8b5cf6]" />
+                <span>{item}</span>
+              </li>
             ))}
-          </div>
-          <div className="pt-4">
+          </ul>
+          <div className="mt-8">
             <Link
               href="#contacto"
-              className="inline-block px-7 py-3 border border-[#a855f7]/80 rounded-lg text-[#c084fc] text-sm md:text-base font-medium bg-black/50 hover:bg-[#a855f7]/10 hover:border-[#a855f7] hover:text-white transition-all duration-300 shadow-[0_0_10px_rgba(168,85,247,0.2)]"
+              className={`inline-flex min-h-11 items-center justify-center rounded-lg border border-white/15 px-7 py-3 text-sm font-medium text-[#f4f4f5] transition-colors hover:border-white/30 hover:bg-white/5 md:text-base ${focusRing}`}
             >
               Contáctame
             </Link>
           </div>
-
-        </div>
-
+        </Reveal>
       </div>
     </section>
   );

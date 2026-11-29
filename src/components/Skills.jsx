@@ -1,52 +1,82 @@
-import React from 'react';
-import { 
-  FaHtml5, 
-  FaCss3Alt, 
-  FaBootstrap, 
-  FaJsSquare, 
-  FaPhp, 
-  FaReact, 
-  FaNodeJs, 
-  FaLaravel, 
-  FaCode, 
-  FaDatabase 
+import {
+  FaHtml5,
+  FaCss3Alt,
+  FaBootstrap,
+  FaJsSquare,
+  FaPhp,
+  FaReact,
+  FaNodeJs,
+  FaLaravel,
+  FaCode,
+  FaDatabase,
 } from 'react-icons/fa';
 import { SiTailwindcss, SiPrisma } from 'react-icons/si';
+import SectionHeading from '@/components/SectionHeading';
+import Reveal from '@/components/Reveal';
 
-const skills = [
-  { name: 'HTML', icon: FaHtml5 },
-  { name: 'CSS', icon: FaCss3Alt },
-  { name: 'Tailwind CSS', icon: SiTailwindcss },
-  { name: 'Bootstrap', icon: FaBootstrap },
-  { name: 'JavaScript', icon: FaJsSquare },
-  { name: 'PHP', icon: FaPhp },
-  { name: 'React', icon: FaReact },
-  { name: 'Node.js', icon: FaNodeJs },
-  { name: 'Prisma', icon: SiPrisma },
-  { name: 'Laravel', icon: FaLaravel },
-  { name: 'Express', icon: FaCode },
-  { name: 'MySQL', icon: FaDatabase },
+const groups = [
+  {
+    label: 'Frontend',
+    items: [
+      { name: 'HTML', icon: FaHtml5, hover: 'group-hover:text-[#e34f26]' },
+      { name: 'CSS', icon: FaCss3Alt, hover: 'group-hover:text-[#1572b6]' },
+      { name: 'Tailwind CSS', icon: SiTailwindcss, hover: 'group-hover:text-[#38bdf8]' },
+      { name: 'Bootstrap', icon: FaBootstrap, hover: 'group-hover:text-[#7952b3]' },
+      { name: 'JavaScript', icon: FaJsSquare, hover: 'group-hover:text-[#f7df1e]' },
+      { name: 'React', icon: FaReact, hover: 'group-hover:text-[#61dafb]' },
+    ],
+  },
+  {
+    label: 'Backend',
+    items: [
+      { name: 'PHP', icon: FaPhp, hover: 'group-hover:text-[#777bb4]' },
+      { name: 'Node.js', icon: FaNodeJs, hover: 'group-hover:text-[#68a063]' },
+      { name: 'Laravel', icon: FaLaravel, hover: 'group-hover:text-[#ff2d20]' },
+      { name: 'Express', icon: FaCode, hover: 'group-hover:text-white' },
+    ],
+  },
+  {
+    label: 'Datos',
+    items: [
+      { name: 'Prisma', icon: SiPrisma, hover: 'group-hover:text-[#5a67d8]' },
+      { name: 'MySQL', icon: FaDatabase, hover: 'group-hover:text-[#00758f]' },
+    ],
+  },
 ];
 
 export default function Skills() {
   return (
-    <section id="skills" className="bg-[#0e0e11] py-16 px-4 flex justify-center items-center min-h-screen scroll-mt-20">
-      <div className="max-w-6xl w-full">
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
-          {skills.map((skill, index) => {
-            const Icon = skill.icon;
-            return (
-              <div
-                key={index}
-                className="bg-[#18181b] hover:bg-[#202025] transition-colors duration-300 rounded-xl p-6 flex flex-col items-center justify-center border border-zinc-800/50 shadow-md cursor-pointer group"
-              >
-                <Icon className="text-4xl text-[#a855f7] mb-3 group-hover:scale-110 transition-transform duration-300" />
-                <span className="text-white font-semibold text-sm tracking-wide text-center">
-                  {skill.name}
-                </span>
+    <section id="skills" className="scroll-mt-24 w-full bg-[#07070b] px-6 py-24 text-white md:px-10 md:py-32">
+      <div className="mx-auto max-w-6xl">
+        <Reveal>
+          <SectionHeading
+            eyebrow="03 — Stack"
+            title="Habilidades"
+            description="Herramientas con las que diseño interfaces y armo la lógica detrás de cada producto."
+          />
+        </Reveal>
+
+        <div className="mt-12 space-y-10">
+          {groups.map((group) => (
+            <div key={group.label}>
+              <p className="mb-4 font-mono text-xs uppercase tracking-[0.18em] text-[#a1a1aa]">
+                {group.label}
+              </p>
+              <div className={`grid grid-cols-2 gap-3 ${group.items.length > 4 ? 'sm:grid-cols-3 lg:grid-cols-6' : 'sm:grid-cols-2 lg:grid-cols-4'}`}>
+                {group.items.map((skill, index) => {
+                  const Icon = skill.icon;
+                  return (
+                    <Reveal key={skill.name} delay={index * 40} className="h-full">
+                      <div className="group flex h-full flex-col items-center justify-center rounded-xl border border-white/10 bg-[#111118] px-4 py-5 transition-colors duration-300 hover:border-white/20 hover:bg-[#16161d]">
+                        <Icon className={`mb-3 text-3xl text-[#8b5cf6] transition-colors duration-300 ${skill.hover}`} />
+                        <span className="text-center text-sm font-medium text-white">{skill.name}</span>
+                      </div>
+                    </Reveal>
+                  );
+                })}
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
       </div>
     </section>

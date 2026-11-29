@@ -3,6 +3,14 @@
 import { useState } from 'react';
 import { FiMapPin, FiMail, FiPhone } from 'react-icons/fi';
 import emailjs from '@emailjs/browser';
+import SectionHeading from '@/components/SectionHeading';
+import Reveal from '@/components/Reveal';
+
+const fieldClass =
+  'w-full rounded-lg border border-white/10 bg-[#18181f] px-4 py-3 text-sm text-white transition-colors placeholder:text-zinc-500 focus:border-[#8b5cf6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8b5cf6]/50';
+
+const focusRing =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c4b5fd] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111118]';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -43,7 +51,7 @@ export default function Contact() {
       .then(() => {
         setStatusMessage({
           type: 'success',
-          text: 'MENSAJE ENVIADO, MUCHAS GRACIAS!',
+          text: 'Mensaje enviado. Gracias.',
         });
         setFormData({ nombre: '', email: '', mensaje: '' });
       })
@@ -51,7 +59,7 @@ export default function Contact() {
         console.error('Error al enviar EmailJS:', error);
         setStatusMessage({
           type: 'error',
-          text: 'INTENTE DE NUEVO MÁS TARDE O CONTÁCTAME EN MI NÚMERO DE TELÉFONO',
+          text: 'No se pudo enviar. Inténtalo más tarde o escríbeme por teléfono.',
         });
       })
       .finally(() => {
@@ -60,126 +68,123 @@ export default function Contact() {
   };
 
   return (
-    <section id="contacto" className="w-full bg-[#050508] text-white py-20 px-6 md:px-16 lg:px-28">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-        <div className="space-y-8 pt-4">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-[#a855f7] tracking-tight">
-            Contacto
-          </h2>
+    <section id="contacto" className="scroll-mt-24 w-full bg-[#07070b] px-6 py-24 text-white md:px-10 md:py-32">
+      <div className="mx-auto max-w-6xl">
+        <Reveal>
+          <SectionHeading
+            eyebrow="04 — Hablemos"
+            title="Contacto"
+            description="Cuéntame sobre tu proyecto. Respondo por correo o por teléfono."
+          />
+        </Reveal>
 
-          <div className="space-y-6">
-            <div className="flex items-start gap-4">
-              <div className="p-1 text-[#a855f7] mt-1">
-                <FiMapPin className="w-6 h-6" />
+        <div className="mt-12 grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
+          <Reveal>
+            <div className="space-y-6">
+              <div className="flex items-start gap-4">
+                <FiMapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#8b5cf6]" />
+                <div>
+                  <h3 className="text-sm font-semibold text-white">Dirección</h3>
+                  <p className="mt-1 text-sm text-[#a1a1aa]">Lima Carabayllo, Perú</p>
+                </div>
               </div>
-              <div>
-                <h3 className="font-bold text-base text-white">Dirección</h3>
-                <p className="text-gray-300 text-sm mt-0.5">
-                  Lima Carabayllo, Perú
-                </p>
+              <div className="flex items-start gap-4">
+                <FiMail className="mt-0.5 h-5 w-5 shrink-0 text-[#8b5cf6]" />
+                <div>
+                  <h3 className="text-sm font-semibold text-white">Email</h3>
+                  <a
+                    href="mailto:jeffersondominguez082@gmail.com"
+                    className={`mt-1 block text-sm text-[#a1a1aa] transition-colors hover:text-[#c4b5fd] ${focusRing}`}
+                  >
+                    jeffersondominguez082@gmail.com
+                  </a>
+                </div>
+              </div>
+              <div className="flex items-start gap-4">
+                <FiPhone className="mt-0.5 h-5 w-5 shrink-0 text-[#8b5cf6]" />
+                <div>
+                  <h3 className="text-sm font-semibold text-white">Teléfono</h3>
+                  <a
+                    href="tel:+51944755979"
+                    className={`mt-1 block text-sm text-[#a1a1aa] transition-colors hover:text-[#c4b5fd] ${focusRing}`}
+                  >
+                    +51 944 755 979
+                  </a>
+                </div>
               </div>
             </div>
-            <div className="flex items-start gap-4">
-              <div className="p-1 text-[#a855f7] mt-1">
-                <FiMail className="w-6 h-6" />
-              </div>
-              <div>
-                <h3 className="font-bold text-base text-white">Email</h3>
-                <a 
-                  href="mailto:jeffersondominguez082@gmail.com" 
-                  className="text-gray-300 text-sm mt-0.5 hover:text-[#c084fc] transition-colors block"
+          </Reveal>
+
+          <Reveal delay={80}>
+            <div className="rounded-2xl border border-white/10 bg-[#111118] p-6 md:p-8">
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div className="space-y-2">
+                  <label htmlFor="nombre" className="block text-sm font-medium text-[#e4e4e7]">
+                    Nombre
+                  </label>
+                  <input
+                    type="text"
+                    id="nombre"
+                    name="nombre"
+                    value={formData.nombre}
+                    onChange={handleChange}
+                    required
+                    placeholder="Tu nombre"
+                    className={fieldClass}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label htmlFor="email" className="block text-sm font-medium text-[#e4e4e7]">
+                    Email
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    required
+                    placeholder="tu@correo.com"
+                    className={fieldClass}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label htmlFor="mensaje" className="block text-sm font-medium text-[#e4e4e7]">
+                    Mensaje
+                  </label>
+                  <textarea
+                    id="mensaje"
+                    name="mensaje"
+                    rows={5}
+                    value={formData.mensaje}
+                    onChange={handleChange}
+                    required
+                    placeholder="Cuéntame sobre el proyecto"
+                    className={`${fieldClass} resize-none`}
+                  />
+                </div>
+                {statusMessage.text ? (
+                  <div
+                    className={`rounded-lg border p-4 text-center text-sm ${
+                      statusMessage.type === 'success'
+                        ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+                        : 'border-red-500/40 bg-red-500/10 text-red-300'
+                    }`}
+                  >
+                    {statusMessage.text}
+                  </div>
+                ) : null}
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className={`inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-[#8b5cf6] px-8 py-3 text-sm font-medium text-white transition-colors hover:bg-[#7c3aed] disabled:opacity-50 sm:w-auto ${focusRing}`}
                 >
-                  jeffersondominguez082@gmail.com
-                </a>
-              </div>
+                  {loading ? 'Enviando...' : 'Enviar'}
+                </button>
+              </form>
             </div>
-            <div className="flex items-start gap-4">
-              <div className="p-1 text-[#a855f7] mt-1">
-                <FiPhone className="w-6 h-6" />
-              </div>
-              <div>
-                <h3 className="font-bold text-base text-white">Teléfono</h3>
-                <a 
-                  href="tel:+51944755979" 
-                  className="text-gray-300 text-sm mt-0.5 hover:text-[#c084fc] transition-colors block"
-                >
-                  +51 944 755 979
-                </a>
-              </div>
-            </div>
-          </div>
+          </Reveal>
         </div>
-
-        <div className="bg-[#121216] border border-gray-800/80 rounded-2xl p-8 md:p-10 shadow-xl">
-          <form onSubmit={handleSubmit} className="space-y-6">
-            
-            <div className="space-y-2">
-              <label htmlFor="nombre" className="block text-sm font-medium text-gray-200">
-                Nombre
-              </label>
-              <input
-                type="text"
-                id="nombre"
-                name="nombre"
-                value={formData.nombre}
-                onChange={handleChange}
-                required
-                className="w-full bg-[#1c1c22] border border-gray-700/60 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#a855f7] transition-colors"
-              />
-            </div>
-            <div className="space-y-2">
-              <label htmlFor="email" className="block text-sm font-medium text-gray-200">
-                Email
-              </label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                required
-                className="w-full bg-[#1c1c22] border border-gray-700/60 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#a855f7] transition-colors"
-              />
-            </div>
-            <div className="space-y-2">
-              <label htmlFor="mensaje" className="block text-sm font-medium text-gray-200">
-                Mensaje
-              </label>
-              <textarea
-                id="mensaje"
-                name="mensaje"
-                rows={5}
-                value={formData.mensaje}
-                onChange={handleChange}
-                required
-                className="w-full bg-[#1c1c22] border border-gray-700/60 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-[#a855f7] transition-colors resize-none"
-              ></textarea>
-            </div>
-            {statusMessage.text && (
-              <div
-                className={`p-4 rounded-lg text-sm font-semibold text-center transition-all ${
-                  statusMessage.type === 'success'
-                    ? 'bg-green-500/10 border border-green-500/50 text-green-400'
-                    : 'bg-red-500/10 border border-red-500/50 text-red-400'
-                }`}
-              >
-                {statusMessage.text}
-              </div>
-            )}
-
-            <div>
-              <button
-                type="submit"
-                disabled={loading}
-                className="px-8 py-3 border border-[#a855f7]/70 rounded-lg text-[#c084fc] font-medium text-sm bg-[#121216] hover:bg-[#a855f7]/10 hover:border-[#a855f7] hover:text-white transition-all duration-300 shadow-[0_0_10px_rgba(168,85,247,0.15)] disabled:opacity-50"
-              >
-                {loading ? 'Enviando...' : 'Enviar'}
-              </button>
-            </div>
-
-          </form>
-        </div>
-
       </div>
     </section>
   );
