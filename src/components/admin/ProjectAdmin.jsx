@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 
 const focusRing =
@@ -16,6 +16,51 @@ const IMAGE_TYPES = {
 };
 
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+const MAX_IMAGE_WIDTH = 1280;
+
+function formatBytes(bytes) {
+  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function canvasToBlob(canvas, type, quality) {
+  return new Promise((resolve) => {
+    canvas.toBlob((blob) => resolve(blob), type, quality);
+  });
+}
+
+async function prepareImage(file) {
+  try {
+    const bitmap = await createImageBitmap(file);
+    const scale = bitmap.width > MAX_IMAGE_WIDTH ? MAX_IMAGE_WIDTH / bitmap.width : 1;
+    const width = Math.max(1, Math.round(bitmap.width * scale));
+    const height = Math.max(1, Math.round(bitmap.height * scale));
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const context = canvas.getContext('2d');
+
+    if (!context) {
+      bitmap.close();
+      return { file, webp: false };
+    }
+
+    context.drawImage(bitmap, 0, 0, width, height);
+    bitmap.close();
+
+    const blob = await canvasToBlob(canvas, 'image/webp', 0.85);
+    if (!blob || blob.type !== 'image/webp' || blob.size === 0) {
+      return { file, webp: false };
+    }
+
+    return {
+      file: new File([blob], 'upload.webp', { type: 'image/webp' }),
+      webp: true,
+    };
+  } catch {
+    return { file, webp: false };
+  }
+}
 
 function formatDate(value) {
   if (!value) return '';
@@ -41,6 +86,9 @@ export default function ProjectAdmin() {
   const [demoUrl, setDemoUrl] = useState('');
   const [file, setFile] = useState(null);
   const [preview, setPreview] = useState('');
+  const [savings, setSavings] = useState(null);
+  const [preparing, setPreparing] = useState(false);
+  const imageRequest = useRef(0);
   const [uploading, setUploading] = useState(false);
   const [status, setStatus] = useState({ type: '', text: '' });
   const [projects, setProjects] = useState([]);
@@ -78,6 +126,36 @@ export default function ProjectAdmin() {
     setPreview(url);
     return () => URL.revokeObjectURL(url);
   }, [file]);
+
+  const handleImageChange = async (event) => {
+    const selected = event.target.files?.[0] ?? null;
+    const request = imageRequest.current + 1;
+    imageRequest.current = request;
+    setSavings(null);
+    setFile(null);
+
+    if (!selected) return;
+
+    if (!IMAGE_TYPES[selected.type]) {
+      setStatus({ type: 'error', text: 'La imagen tiene que ser JPG, PNG o WebP.' });
+      return;
+    }
+
+    if (selected.size > MAX_IMAGE_BYTES) {
+      setStatus({ type: 'error', text: 'La imagen no puede pesar más de 5 MB.' });
+      return;
+    }
+
+    setStatus({ type: '', text: '' });
+    setPreparing(true);
+
+    const prepared = await prepareImage(selected);
+    if (imageRequest.current !== request) return;
+
+    setFile(prepared.file);
+    if (prepared.webp) setSavings({ from: selected.size, to: prepared.file.size });
+    setPreparing(false);
+  };
 
   const handleCreate = async (event) => {
     event.preventDefault();
@@ -140,6 +218,7 @@ export default function ProjectAdmin() {
     setCodeUrl('');
     setDemoUrl('');
     setFile(null);
+    setSavings(null);
     event.target.reset();
     setStatus({ type: 'success', text: 'Proyecto publicado. Ya aparece primero en el portafolio.' });
     setUploading(false);
@@ -190,9 +269,14 @@ export default function ProjectAdmin() {
           id="project-image"
           type="file"
           accept="image/jpeg,image/png,image/webp"
-          onChange={(event) => setFile(event.target.files?.[0] ?? null)}
+          onChange={handleImageChange}
           className="mt-3 block w-full text-sm text-[#a1a1aa] file:mr-4 file:rounded-lg file:border-0 file:bg-[#8b5cf6] file:px-4 file:py-2.5 file:text-sm file:font-medium file:text-white hover:file:bg-[#7c3aed]"
         />
+        {savings ? (
+          <p className="mt-2 text-xs text-[#a1a1aa]">
+            {formatBytes(savings.from)} → {formatBytes(savings.to)}
+          </p>
+        ) : null}
         {preview ? (
           <img src={preview} alt="Vista previa" className="mt-4 h-44 w-full rounded-xl object-cover" />
         ) : null}
@@ -257,10 +341,10 @@ export default function ProjectAdmin() {
 
         <button
           type="submit"
-          disabled={uploading}
+          disabled={uploading || preparing}
           className={`mt-6 inline-flex min-h-11 items-center justify-center rounded-lg bg-[#8b5cf6] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#7c3aed] disabled:opacity-50 ${focusRing}`}
         >
-          {uploading ? 'Publicando...' : 'Publicar proyecto'}
+          {uploading ? 'Publicando...' : preparing ? 'Preparando imagen...' : 'Publicar proyecto'}
         </button>
         {status.text ? (
           <p className={`mt-4 text-sm ${status.type === 'error' ? 'text-red-300' : 'text-emerald-300'}`}>
